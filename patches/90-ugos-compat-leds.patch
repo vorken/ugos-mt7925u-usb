@@ -1,0 +1,33 @@
+Subject: [PATCH] leds: match the UGOS kernel layout of led_classdev and led_trigger
+
+UGREEN's UGOS 6.18.15 kernel adds blink_set_custom to struct led_classdev and
+priv to struct led_trigger. mt76 embeds both structs, so modules built from
+plain upstream headers would have a different memory layout than the running
+kernel. Member positions taken from the NAS's own BTF (/sys/kernel/btf/vmlinux).
+
+SPDX-License-Identifier: GPL-2.0
+---
+diff --git a/include/linux/leds.h b/include/linux/leds.h
+index b16b803..90edf9e 100644
+--- a/include/linux/leds.h
++++ b/include/linux/leds.h
+@@ -154,6 +154,10 @@ struct led_classdev {
+ 	int		(*blink_set)(struct led_classdev *led_cdev,
+ 				     unsigned long *delay_on,
+ 				     unsigned long *delay_off);
++	/* UGOS compat: UGREEN's kernel has this extra member here (offset 64, 8 bytes per its BTF). */
++	int		(*blink_set_custom)(struct led_classdev *led_cdev,
++				     unsigned long *delay_on,
++				     unsigned long *delay_off);
+ 
+ 	int (*pattern_set)(struct led_classdev *led_cdev,
+ 			   struct led_pattern *pattern, u32 len, int repeat);
+@@ -485,6 +489,8 @@ struct led_trigger {
+ 	const char	 *name;
+ 	int		(*activate)(struct led_classdev *led_cdev);
+ 	void		(*deactivate)(struct led_classdev *led_cdev);
++	/* UGOS compat: UGREEN's kernel has this extra member here (offset 24, 8 bytes per its BTF). */
++	void		*priv;
+ 
+ 	/* Brightness set by led_trigger_event */
+ 	enum led_brightness brightness;

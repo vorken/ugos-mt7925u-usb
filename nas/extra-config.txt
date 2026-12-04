@@ -1,0 +1,6 @@
+--disable LRU_GEN
+--enable SCHED_CLASS_EXT
+--enable UCLAMP_TASK
+--module KVM
+--enable PREEMPT_NOTIFIERS
+--enable PCI_P2PDMA

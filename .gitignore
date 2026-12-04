@@ -1,0 +1,10 @@
+# personal settings (NAS address, user, key path)
+nas-config.psd1
+# never commit keys
+*.key
+id_*
+# build output and caches
+*.ko
+*.tgz
+__pycache__/
+.ruff_cache/

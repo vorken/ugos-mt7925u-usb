@@ -1,0 +1,8 @@
+# Files that run on the NAS must keep LF line endings; patches must stay byte-exact.
+*.sh     text eol=lf
+*.py     text eol=lf
+*.txt    text eol=lf
+*.patch  -text
+*.ps1    text
+*.psd1   text
+*.md     text
