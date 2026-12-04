@@ -114,7 +114,7 @@ Run `.\Install-NasMt76.ps1 -Mode undo` **before** updating UGOS. After the updat
 
 ## Limitations
 
-* Tested only on a DXP2800 with UGOS kernel 6.18.15. Other UGREEN models with the same kernel should behave the same, but this is not verified.
+* Tested only on a DXP2800 GT with UGOS kernel 6.18.15. Other UGREEN models with the same kernel should behave the same, but this is not verified.
 * The patches were picked for 6.18.15. On another kernel version they may fail to apply; the build then stops.
 * `nas/extra-config.txt` holds config options found to differ between the Debian base config and the UGOS 6.18.15 kernel. Another UGOS kernel may need different entries; the safety gate reports layout mismatches if so.
 * The `try` and `persist` modes load both mt7921u and mt7925u; only the one with matching hardware binds to a device.
