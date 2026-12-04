@@ -8,7 +8,7 @@ It installs two things together:
 2. the **August 2026 MT7925 firmware** from linux-firmware, downloaded and checked against pinned SHA-256 checksums.
 
 > **Status: experimental, tested on one device.**
-> UGREEN DXP2800, UGOS Pro (Debian 12 based), kernel 6.18.15, Netgear A9000.
+> UGREEN DXP2800 GT, UGOS Pro (Debian 12 based), kernel 6.18.15, Netgear A9000.
 > Use at your own risk. Loading self-built kernel modules can crash the NAS. Keep a wired network connection available while testing.
 
 ## The problem
