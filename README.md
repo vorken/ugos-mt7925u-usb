@@ -39,7 +39,7 @@ The test device first ran the patched driver on the October firmware, then switc
 | Firmware | Logged | Hangs | Notes |
 |---|---|---|---|
 | October 2026 (`20261016…`) | 12.8 h | 6 | during heavy uploads on a 160 MHz channel; each recovered by itself thanks to the patched driver |
-| August 2026 (`20260813…`) | 1.9 h so far | 0 | includes a 15 GB copy to the NAS at about 55 MB/s; longer run in progress |
+| August 2026 (`20260813…`) | 9.7 h so far | 0 | includes copies of 15 GB and 25 GB to the NAS at about 55 MB/s without a stall; longer run in progress |
 
 `Install-NasMt76.ps1 -Mode try` and `-Mode persist` install the August firmware before the driver. The two files are downloaded on the PC from the pinned linux-firmware commit on gitlab.com and installed only if their SHA-256 matches. The original firmware is first copied to `/lib/firmware/mediatek/mt7925/backup-original`; `-Mode undo` puts it back. A UGOS update may replace the firmware files, which is one more reason to run `-Mode undo` before an update and install again afterwards.
 
