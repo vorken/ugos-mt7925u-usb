@@ -32,7 +32,7 @@ after which Wi‑Fi stays down until the adapter is unplugged or the NAS is rebo
 
 ## Firmware
 
-The hangs are tied to the **October 2026** MT7925 firmware (patch build `20261016232915a`, RAM build `20261016233029`). A report on the Linux kernel mailing list describes the same symptoms with an A9000 on USB 3: uploads stalled with `Message 00020016 timeout` in 6 of 21 runs on the October build and in 0 of 26 runs on the **August 2026** build (`20260813113015a` / `20260813113118`, linux-firmware commit `3c11e660d3a8`): <https://lists.openwall.net/linux-kernel/2026/11/19/3217>.
+The hangs are tied to the **October 2026** MT7925 firmware (patch build `20261016232915a`, RAM build `20261016233029`). A report by Devin Wittmayer on the Linux kernel mailing list describes the same symptoms with an A9000 on USB 3: uploads stalled with `Message 00020016 timeout` in 6 of 21 runs on the October build and in 0 of 26 runs on the **August 2026** build (`20260813113015a` / `20260813113118`, linux-firmware commit `3c11e660d3a8`): <https://lists.openwall.net/linux-kernel/2026/11/19/3217>.
 
 The test device first ran the patched driver on the October firmware, then switched to the August firmware. Results from the Wi‑Fi logger:
 
@@ -47,15 +47,15 @@ The test device first ran the patched driver on the October firmware, then switc
 
 * **`patches/01`–`07`**: mt76 fixes taken unchanged from the stable kernel branch linux‑6.18.y, applied to the 6.18.15 source:
 
-  | Patch | Fix | Upstream commit |
-  |---|---|---|
-  | 01 | mt792x: describe USB WFSYS reset with a descriptor (preparation for 02) | `e6f48512c1ce` |
-  | 02 | mt792x: fix mt7925u USB WFSYS reset handling | `56154fef47d1` |
-  | 03 | mt7925: cancel pending mlo_pm_work | `2889e84282dd` |
-  | 04 | mt7925: cancel mlo_pm_work on stop | `81faf578320d` |
-  | 05 | mt7925: cancel mlo_pm_work on the USB stop path | `9f299215d1d8` |
-  | 06 | mt7925: fix potential deadlock in mt7925_roc_abort_sync | `dd08ca3f092f` |
-  | 07 | mt792x: fix use-after-free in mt76_rx_poll_complete | `217f9e7bb025` |
+  | Patch | Fix | Author | Upstream commit |
+  |---|---|---|---|
+  | 01 | mt792x: describe USB WFSYS reset with a descriptor (preparation for 02) | Sean Wang | `e6f48512c1ce` |
+  | 02 | mt792x: fix mt7925u USB WFSYS reset handling | Sean Wang | `56154fef47d1` |
+  | 03 | mt7925: cancel pending mlo_pm_work | Wentao Guan | `2889e84282dd` |
+  | 04 | mt7925: cancel mlo_pm_work on stop | Devin Wittmayer | `81faf578320d` |
+  | 05 | mt7925: cancel mlo_pm_work on the USB stop path | Devin Wittmayer | `9f299215d1d8` |
+  | 06 | mt7925: fix potential deadlock in mt7925_roc_abort_sync | Sean Wang, co-developed by Quan Zhou | `dd08ca3f092f` |
+  | 07 | mt792x: fix use-after-free in mt76_rx_poll_complete | Eason Lai | `217f9e7bb025` |
 
   Patch 02 is the one that makes the chip reset work on mt7925u; the others fix crashes and hangs in the same reset and teardown paths.
 
@@ -119,9 +119,16 @@ Run `.\Install-NasMt76.ps1 -Mode undo` **before** updating UGOS. After the updat
 * `nas/extra-config.txt` holds config options found to differ between the Debian base config and the UGOS 6.18.15 kernel. Another UGOS kernel may need different entries; the safety gate reports layout mismatches if so.
 * The `try` and `persist` modes load both mt7921u and mt7925u; only the one with matching hardware binds to a device.
 
+## Credits
+
+* **Patch authors:** Sean Wang, Quan Zhou and Eason Lai (MediaTek), Wentao Guan (UnionTech) and Devin Wittmayer wrote the fixes in patches 01–07. Each patch file keeps its original upstream header with the author, every sign-off and the mailing-list link.
+* **Maintainers:** Felix Fietkau maintains mt76 and merged the fixes; Greg Kroah-Hartman and Sasha Levin brought them to the stable branch linux‑6.18.y.
+* **Firmware finding:** Devin Wittmayer's report on the Linux kernel mailing list linked the USB upload stalls to the October 2026 firmware and showed that the August 2026 build does not have them.
+* **Firmware:** MediaTek, distributed through [linux-firmware](https://gitlab.com/kernel-firmware/linux-firmware).
+
 ## Licence
 
-* `patches/`: GPL‑2.0, like the Linux kernel they modify (`LICENSES/GPL-2.0.txt`). Patches 01–07 are unchanged upstream commits by their original authors.
+* `patches/`: GPL‑2.0, like the Linux kernel they modify (`LICENSES/GPL-2.0.txt`). Patches 01–07 are unchanged upstream commits by their original authors (see Credits).
 * Everything else: MIT (`LICENSE`).
 
 Not affiliated with UGREEN, Netgear or MediaTek.
